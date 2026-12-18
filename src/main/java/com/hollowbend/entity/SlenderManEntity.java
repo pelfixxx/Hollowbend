@@ -1,6 +1,5 @@
 package com.hollowbend.entity;
 
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.level.Level;
@@ -28,8 +27,8 @@ public class SlenderManEntity extends EnderMan {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        return false;
+    public boolean isInvulnerable() {
+        return true;
     }
 
     @Override

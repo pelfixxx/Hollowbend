@@ -4,7 +4,6 @@ import com.hollowbend.entity.SlenderManEntity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.NumericTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -108,7 +107,7 @@ public final class HorrorController {
         CompoundTag data = player.getPersistentData();
         ListTag notes = data.getList(TAG_NOTES, Tag.TAG_INT);
         for (Tag tag : notes) {
-            if (tag instanceof NumericTag number && number.intValue() == noteId) return;
+            if (tag instanceof IntTag intTag && intTag.getAsInt() == noteId) return;
         }
         notes.add(IntTag.valueOf(noteId));
         data.put(TAG_NOTES, notes);

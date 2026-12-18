@@ -2,6 +2,7 @@ package com.hollowbend;
 
 import com.hollowbend.entity.SlenderManEntity;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
@@ -32,7 +33,8 @@ public class HollowBend {
                     .of(SlenderManEntity::new, MobCategory.MONSTER)
                     .sized(0.6F, 2.9F)
                     .clientTrackingRange(10)
-                    .build(MOD_ID + ":slender_man"));
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE,
+                            ResourceLocation.fromNamespaceAndPath(MOD_ID, "slender_man"))));
 
     public static final DeferredHolder<SoundEvent, SoundEvent> WHISPER =
             SOUNDS.register("whisper", () -> SoundEvent.createVariableRangeEvent(

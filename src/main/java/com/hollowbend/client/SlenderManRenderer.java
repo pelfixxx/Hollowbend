@@ -2,8 +2,8 @@ package com.hollowbend.client;
 
 import net.minecraft.client.renderer.entity.EndermanRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.state.EndermanRenderState;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.monster.EnderMan;
 
 /**
  * Uses the Enderman model (tall and thin, close to Slender Man's silhouette)
@@ -18,7 +18,7 @@ public class SlenderManRenderer extends EndermanRenderer {
     }
 
     @Override
-    public ResourceLocation getTextureLocation(EnderMan entity) {
+    public ResourceLocation getTextureLocation(EndermanRenderState state) {
         return TEXTURE;
     }
 }
