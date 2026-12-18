@@ -1,0 +1,19 @@
+{
+  "entity.hollowbend.slender_man": "Slender Man",
+  "item.hollowbend.field_note_1": "Field Note: Stillwater",
+  "item.hollowbend.field_note_2": "Field Note: Thomas's Film",
+  "item.hollowbend.field_note_3": "Field Note: Addendum",
+  "item.hollowbend.field_note_4": "Field Note: The Cellar",
+  "item.hollowbend.field_note_5": "Field Note: Don't Turn Around",
+  "item.hollowbend.field_note_6": "Field Note: The Refuge",
+  "hollowbend.note.1": "[Elin Marsh, 13 Sept 1987]\nThey stand between the trees when nobody is looking.\nI counted forty-three of them. I was told there were forty-four.",
+  "hollowbend.note.2": "[Thomas Eyres, forester]\nFrame seven. A silhouette at the edge of the clearing.\nI did not see it when I took the picture.",
+  "hollowbend.note.3": "[Elin Marsh, addendum]\nMy first entry says Stillwater began in 1979. That is wrong. It was 1984.\nI wrote the opening pages later and I do not remember why.",
+  "hollowbend.note.4": "[Cellar wall, scratched]\nWe barred the doors from inside. It cannot cross a threshold it was not invited across.\nThomas says he invited it once.",
+  "hollowbend.note.5": "[Thomas Eyres, last entry]\nIf you are rereading this, do not turn around.\nI wrote it so that you would look at the door.",
+  "hollowbend.note.6": "[Refuge, under the bed]\nBurn the film or open the cellar. The answer is in the first journal, page one, the one with the wrong date.",
+  "hollowbend.message.watched": "Don't turn around.",
+  "hollowbend.message.gone": "It is gone. For now.",
+  "hollowbend.message.collapse": "You can't remember how you got here.",
+  "hollowbend.subtitle.whisper": "Whisper"
+}

@@ -1,0 +1,8 @@
+{
+  "whisper": {
+    "subtitle": "hollowbend.subtitle.whisper",
+    "sounds": [
+      "hollowbend:whisper"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hollowbend:field_note_1",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hollowbend:field_note_2",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hollowbend:field_note_3",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hollowbend:field_note_4",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hollowbend:field_note_5",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hollowbend:field_note_6",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "weight": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All rights reserved"
+
+[[mods]]
+modId = "hollowbend"
+version = "${version}"
+displayName = "Hollow Bend"
+description = '''
+A psychological horror mod. Something in the trees is always watching.
+'''
+
+[[dependencies.hollowbend]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.4,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.hollowbend]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.4,1.21.5)"
+ordering = "NONE"
+side = "BOTH"

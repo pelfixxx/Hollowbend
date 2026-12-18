@@ -1,0 +1,47 @@
+{
+  "structures": [
+    {
+      "structure": "hollowbend:abandoned_village",
+      "weight": 1
+    },
+    {
+      "structure": "hollowbend:slender_house",
+      "weight": 1
+    },
+    {
+      "structure": "hollowbend:forest_cabin",
+      "weight": 1
+    },
+    {
+      "structure": "hollowbend:research_station",
+      "weight": 1
+    },
+    {
+      "structure": "hollowbend:bunker",
+      "weight": 1
+    },
+    {
+      "structure": "hollowbend:symbol_forest",
+      "weight": 1
+    },
+    {
+      "structure": "hollowbend:mass_grave",
+      "weight": 1
+    },
+    {
+      "structure": "hollowbend:secret_lab",
+      "weight": 1
+    },
+    {
+      "structure": "hollowbend:last_refuge",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 16,
+    "salt": 918273,
+    "spread_type": "linear"
+  }
+}
