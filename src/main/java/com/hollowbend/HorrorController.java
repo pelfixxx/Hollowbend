@@ -1,22 +1,17 @@
 package com.hollowbend;
 
 import com.hollowbend.entity.SlenderManEntity;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.IntTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -28,20 +23,18 @@ public final class HorrorController {
     private static final int SPAWN_CHANCE = 200;       // 1 in N checks when none is nearby
     private static final double SEARCH_RADIUS = 128.0; // must be larger than DESPAWN_DISTANCE
     private static final double DESPAWN_DISTANCE = 96.0;
-    private static final String TAG_TICKS = "hollowbend.ticks";
-    private static final String TAG_SANITY = "hollowbend.sanity";
-    private static final String TAG_NOTES = "hollowbend.notes";
 
-    @SubscribeEvent
-    public void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+    private HorrorController() {
+    }
+
+    /** Called every server tick for every player. Works on every fifth tick. */
+    public static void tickPlayer(ServerPlayer player) {
         if (player.tickCount % HorrorMath.UPDATE_INTERVAL != 0) return;
 
-        CompoundTag data = player.getPersistentData();
-        int ticks = data.getInt(TAG_TICKS) + HorrorMath.UPDATE_INTERVAL;
-        data.putInt(TAG_TICKS, ticks);
+        int ticks = player.getAttachedOrCreate(HollowBend.TICKS) + HorrorMath.UPDATE_INTERVAL;
+        player.setAttached(HollowBend.TICKS, ticks);
 
-        int sanity = data.contains(TAG_SANITY) ? data.getInt(TAG_SANITY) : HorrorMath.MAX_SANITY;
+        int sanity = player.getAttachedOrCreate(HollowBend.SANITY);
         int phase = HorrorMath.phaseFor(ticks);
         ServerLevel level = player.serverLevel();
         RandomSource rnd = player.getRandom();
@@ -92,7 +85,7 @@ public final class HorrorController {
 
         sanity += Anomalies.tick(player, level, phase, ticks, sm);
         sanity = HorrorMath.clamp(sanity);
-        data.putInt(TAG_SANITY, sanity);
+        player.setAttached(HollowBend.SANITY, sanity);
 
         if (sanity == 0) {
             player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100));
@@ -104,13 +97,11 @@ public final class HorrorController {
 
     /** Saves a read note in the player's log, once per note. */
     public static void recordNote(ServerPlayer player, int noteId) {
-        CompoundTag data = player.getPersistentData();
-        ListTag notes = data.getList(TAG_NOTES, Tag.TAG_INT);
-        for (Tag tag : notes) {
-            if (tag instanceof IntTag intTag && intTag.getAsInt() == noteId) return;
-        }
-        notes.add(IntTag.valueOf(noteId));
-        data.put(TAG_NOTES, notes);
+        List<Integer> notes = player.getAttachedOrCreate(HollowBend.NOTES);
+        if (notes.contains(noteId)) return;
+        List<Integer> updated = new ArrayList<>(notes);
+        updated.add(noteId);
+        player.setAttached(HollowBend.NOTES, updated);
     }
 
     /**
@@ -147,7 +138,7 @@ public final class HorrorController {
         double y = groundY(level, x, z);
         float yaw = (float) Math.toDegrees(Math.atan2(player.getZ() - z, player.getX() - x)) - 90.0F;
 
-        SlenderManEntity sm = new SlenderManEntity(HollowBend.SLENDER_MAN.get(), level);
+        SlenderManEntity sm = new SlenderManEntity(HollowBend.SLENDER_MAN, level);
         sm.moveTo(x, y, z, yaw, 0.0F);
         sm.setTargetId(player.getUUID());
         level.addFreshEntity(sm);

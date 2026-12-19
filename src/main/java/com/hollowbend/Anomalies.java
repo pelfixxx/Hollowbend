@@ -37,7 +37,7 @@ public final class Anomalies {
                     double angle = rnd.nextDouble() * Math.PI * 2.0;
                     double x = player.getX() + Math.cos(angle) * 5.0;
                     double z = player.getZ() + Math.sin(angle) * 5.0;
-                    level.playSound(null, x, player.getY(), z, HollowBend.WHISPER.get(),
+                    level.playSound(null, x, player.getY(), z, HollowBend.WHISPER,
                             SoundSource.AMBIENT, 1.0F, 0.8F + rnd.nextFloat() * 0.4F);
                     sanityDelta -= 2;
                 }

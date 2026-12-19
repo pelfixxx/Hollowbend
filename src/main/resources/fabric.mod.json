@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "hollowbend",
+  "version": "${version}",
+  "name": "Hollow Bend",
+  "description": "A psychological horror mod. Something in the trees is always watching.",
+  "authors": [],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.hollowbend.HollowBend"],
+    "client": ["com.hollowbend.client.HollowBendClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

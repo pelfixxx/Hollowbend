@@ -1,7 +1,6 @@
 plugins {
     id 'java'
-    // ModDevGradle: pin to the latest 2.x release listed in the NeoForge docs before building.
-    id 'net.neoforged.moddev' version '2.0.+'
+    id 'net.fabricmc.fabric-loom' version '1.9-SNAPSHOT'
 }
 
 version = mod_version
@@ -11,36 +10,29 @@ base {
     archivesName = mod_id
 }
 
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+}
+
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
 }
 
-neoForge {
-    version = neo_version
-
-    runs {
-        client {
-            client()
-        }
-        server {
-            server()
-        }
-    }
-
-    mods {
-        "${mod_id}" {
-            sourceSet sourceSets.main
-        }
-    }
-}
-
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.release = 21
 }
 
 processResources {
     inputs.property 'version', project.version
-    filesMatching('META-INF/neoforge.mods.toml') {
-        expand version: project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
     }
 }

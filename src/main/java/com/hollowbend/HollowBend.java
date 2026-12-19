@@ -1,61 +1,70 @@
 package com.hollowbend;
 
 import com.hollowbend.entity.SlenderManEntity;
+import com.mojang.serialization.Codec;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
-@Mod(HollowBend.MOD_ID)
-public class HollowBend {
+import java.util.ArrayList;
+import java.util.List;
+
+public class HollowBend implements ModInitializer {
     public static final String MOD_ID = "hollowbend";
     public static final int NOTE_COUNT = 6;
 
-    public static final DeferredRegister<EntityType<?>> ENTITIES =
-            DeferredRegister.create(Registries.ENTITY_TYPE, MOD_ID);
+    public static final EntityType<SlenderManEntity> SLENDER_MAN = registerSlenderMan();
 
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
+    public static final SoundEvent WHISPER = Registry.register(
+            BuiltInRegistries.SOUND_EVENT, id("whisper"), SoundEvent.createVariableRangeEvent(id("whisper")));
 
-    public static final DeferredRegister<SoundEvent> SOUNDS =
-            DeferredRegister.create(Registries.SOUND_EVENT, MOD_ID);
+    // Per-player data, saved with the player (Fabric's replacement for NeoForge persistent data).
+    public static final AttachmentType<Integer> TICKS =
+            AttachmentRegistry.create(id("ticks"), b -> b.initializer(() -> 0).persistent(Codec.INT));
+    public static final AttachmentType<Integer> SANITY =
+            AttachmentRegistry.create(id("sanity"), b -> b.initializer(() -> HorrorMath.MAX_SANITY).persistent(Codec.INT));
+    public static final AttachmentType<List<Integer>> NOTES =
+            AttachmentRegistry.create(id("notes"), b -> b.initializer(ArrayList::new).persistent(Codec.INT.listOf()));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<SlenderManEntity>> SLENDER_MAN =
-            ENTITIES.register("slender_man", () -> EntityType.Builder
-                    .of(SlenderManEntity::new, MobCategory.MONSTER)
-                    .sized(0.6F, 2.9F)
-                    .clientTrackingRange(10)
-                    .build(ResourceKey.create(Registries.ENTITY_TYPE,
-                            ResourceLocation.fromNamespaceAndPath(MOD_ID, "slender_man"))));
-
-    public static final DeferredHolder<SoundEvent, SoundEvent> WHISPER =
-            SOUNDS.register("whisper", () -> SoundEvent.createVariableRangeEvent(
-                    ResourceLocation.fromNamespaceAndPath(MOD_ID, "whisper")));
-
-    public HollowBend(IEventBus modBus) {
-        ENTITIES.register(modBus);
-        SOUNDS.register(modBus);
-        ITEMS.register(modBus);
-
-        for (int i = 1; i <= NOTE_COUNT; i++) {
-            final int noteId = i;
-            ITEMS.register("field_note_" + i,
-                    () -> new FieldNoteItem(noteId, new Item.Properties().stacksTo(1)));
-        }
-
-        modBus.addListener(this::onEntityAttributes);
-        NeoForge.EVENT_BUS.register(new HorrorController());
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 
-    private void onEntityAttributes(EntityAttributeCreationEvent event) {
-        event.put(SLENDER_MAN.get(), SlenderManEntity.createAttributes().build());
+    private static EntityType<SlenderManEntity> registerSlenderMan() {
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id("slender_man"));
+        EntityType<SlenderManEntity> type = EntityType.Builder.of(SlenderManEntity::new, MobCategory.MONSTER)
+                .sized(0.6F, 2.9F)
+                .clientTrackingRange(10)
+                .build(key);
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, type);
+    }
+
+    @Override
+    public void onInitialize() {
+        FabricDefaultAttributeRegistry.register(SLENDER_MAN, SlenderManEntity.createAttributes());
+
+        for (int i = 1; i <= NOTE_COUNT; i++) {
+            ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id("field_note_" + i));
+            Registry.register(BuiltInRegistries.ITEM, key,
+                    new FieldNoteItem(i, new Item.Properties().setId(key).stacksTo(1)));
+        }
+
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                HorrorController.tickPlayer(player);
+            }
+        });
     }
 }
