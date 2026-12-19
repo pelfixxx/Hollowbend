@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'net.fabricmc.fabric-loom-remap' version '1.9-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom-remap' version '1.9.+'
 }
 
 version = mod_version
