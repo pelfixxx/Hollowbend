@@ -15,5 +15,12 @@
   "hollowbend.message.watched": "Don't turn around.",
   "hollowbend.message.gone": "It is gone. For now.",
   "hollowbend.message.collapse": "You can't remember how you got here.",
-  "hollowbend.subtitle.whisper": "Whisper"
+  "hollowbend.subtitle.whisper": "Whisper",
+  "hollowbend.scare.title": "HE IS CLOSE",
+  "hollowbend.scare.subtitle": "Do not turn around.",
+  "hollowbend.warning.title": "Hollow Bend: a horror mod",
+  "hollowbend.warning.line1": "This mod is built to frighten you: darkness, silence and things that watch.",
+  "hollowbend.warning.line2": "Play with the sound on, alone, and only if you are ready.",
+  "hollowbend.warning.line3": "This screen will be shown once. Continue to play.",
+  "hollowbend.warning.button": "I understand, continue"
 }

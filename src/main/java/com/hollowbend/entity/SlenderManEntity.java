@@ -15,6 +15,7 @@ import java.util.UUID;
 public class SlenderManEntity extends EnderMan {
     private int phase = 0;
     private UUID targetId;
+    private long lastScareTime = -100000L;
 
     public SlenderManEntity(EntityType<? extends EnderMan> type, Level level) {
         super(type, level);
@@ -50,5 +51,13 @@ public class SlenderManEntity extends EnderMan {
 
     public void setTargetId(UUID targetId) {
         this.targetId = targetId;
+    }
+
+    public long getLastScareTime() {
+        return lastScareTime;
+    }
+
+    public void setLastScareTime(long time) {
+        this.lastScareTime = time;
     }
 }

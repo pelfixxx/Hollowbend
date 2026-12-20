@@ -1,24 +1,26 @@
 package com.hollowbend.client;
 
-import net.minecraft.client.renderer.entity.EndermanRenderer;
+import com.hollowbend.entity.SlenderManEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.state.EndermanRenderState;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.ResourceLocation;
 
-/**
- * Uses the Enderman model (tall and thin, close to Slender Man's silhouette)
- * with a dedicated texture. The texture shipped here is a placeholder.
- */
-public class SlenderManRenderer extends EndermanRenderer {
+public class SlenderManRenderer extends MobRenderer<SlenderManEntity, LivingEntityRenderState, SlenderManModel> {
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath("hollowbend", "textures/entity/slender_man.png");
 
     public SlenderManRenderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, new SlenderManModel(context.bakeLayer(SlenderManModel.LAYER)), 0.5F);
     }
 
     @Override
-    public ResourceLocation getTextureLocation(EndermanRenderState state) {
+    public LivingEntityRenderState createRenderState() {
+        return new LivingEntityRenderState();
+    }
+
+    @Override
+    public ResourceLocation getTextureLocation(LivingEntityRenderState state) {
         return TEXTURE;
     }
 }

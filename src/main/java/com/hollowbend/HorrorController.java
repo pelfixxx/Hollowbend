@@ -4,6 +4,11 @@ import com.hollowbend.entity.SlenderManEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -77,6 +82,14 @@ public final class HorrorController {
                         sm.getNavigation().moveTo(player, 1.0D);
                     }
                 }
+                if (dist < 10) {
+                    player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0));
+                    player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
+                }
+                if (dist < 3 && level.getGameTime() - sm.getLastScareTime() > 1200L) {
+                    jumpscare(player, sm, level);
+                    sanity -= 20;
+                }
                 if (phase >= 4 && dist < 3) {
                     player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60));
                 }
@@ -120,6 +133,18 @@ public final class HorrorController {
             }
         }
         return mine;
+    }
+
+    private static void jumpscare(ServerPlayer player, SlenderManEntity sm, ServerLevel level) {
+        sm.setLastScareTime(level.getGameTime());
+        player.connection.send(new ClientboundSetTitlesAnimationPacket(5, 30, 20));
+        player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("hollowbend.scare.title")));
+        player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("hollowbend.scare.subtitle")));
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.ENDERMAN_SCREAM, SoundSource.HOSTILE, 1.5F, 0.6F);
+        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40));
+        player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100));
+        teleportToRing(player, sm, level, 30 + player.getRandom().nextDouble() * 6);
     }
 
     private static boolean isLookedAt(ServerPlayer player, SlenderManEntity sm) {

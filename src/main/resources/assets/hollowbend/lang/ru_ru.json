@@ -15,5 +15,12 @@
   "hollowbend.message.watched": "Не оглядывайся.",
   "hollowbend.message.gone": "Его больше нет. Пока.",
   "hollowbend.message.collapse": "Ты не помнишь, как сюда попал.",
-  "hollowbend.subtitle.whisper": "Шёпот"
+  "hollowbend.subtitle.whisper": "Шёпот",
+  "hollowbend.scare.title": "ОН РЯДОМ",
+  "hollowbend.scare.subtitle": "Не оборачивайся.",
+  "hollowbend.warning.title": "Hollow Bend: хоррор-мод",
+  "hollowbend.warning.line1": "Мод создан, чтобы пугать: темнота, тишина и то, что наблюдает.",
+  "hollowbend.warning.line2": "Играйте со звуком, в одиночестве и только если готовы к страху.",
+  "hollowbend.warning.line3": "Это предупреждение показывается один раз. Продолжайте игру.",
+  "hollowbend.warning.button": "Я понимаю, продолжить"
 }
